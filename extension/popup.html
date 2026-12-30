@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дневник ДЗ</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="card">
+      <div class="header">
+        <img src="./icons/32.png" alt="Дневник ДЗ" class="logo" />
+        <div>
+          <h1>Дневник ДЗ</h1>
+          <p class="sub" id="ext-version">Локальное расширение</p>
+        </div>
+      </div>
+
+      <p class="desc">
+        Открывает расписание, задания, лекции и приоритеты прямо в браузере. Работает офлайн из локальных файлов расширения.
+      </p>
+
+      <div class="actions">
+        <button type="button" id="open-tab-btn" class="btn btn-primary">
+          Открыть во вкладке
+        </button>
+        <button type="button" id="open-window-btn" class="btn btn-secondary">
+          Открыть в отдельном окне
+        </button>
+      </div>
+    </main>
+    <script src="./popup.js"></script>
+  </body>
+</html>

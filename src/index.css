@@ -1,0 +1,756 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: var(--font-sans);
+  --font-digits: var(--font-sans);
+}
+
+:root {
+  --text-scale: 1;
+  --anim-duration-scale: 1;
+  /* Strictly 3 font sizes across the entire app */
+  --font-size-body: calc(0.875rem * var(--text-scale, 1));
+  --font-size-subheading: calc(1rem * var(--text-scale, 1));
+  --font-size-heading: calc(1.25rem * var(--text-scale, 1));
+  --text-xs: var(--font-size-body);
+  --text-sm: var(--font-size-body);
+  --text-base: var(--font-size-subheading);
+  --text-lg: var(--font-size-subheading);
+  --text-xl: var(--font-size-heading);
+  --text-2xl: var(--font-size-heading);
+  --text-3xl: var(--font-size-heading);
+}
+
+@layer base {
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--font-size-body);
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--color-blue-600);
+  }
+
+  /* Hide visible scrollbars across the entire app while keeping wheel/touch scroll */
+  * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+}
+
+html[data-font-family="jakarta"] {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="inter"] {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="roboto"] {
+  --font-sans: "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="manrope"] {
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="nunito"] {
+  --font-sans: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="montserrat"] {
+  --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="ibm-plex"] {
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+html[data-font-family="jetbrains-mono"] {
+  --font-sans: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+html[data-font-family="system"] {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Collapse ALL arbitrary micro/custom font-size classes (incl. responsive variants) into the exact 3 app sizes */
+[class*="text-[9px]"],
+[class*="text-[10px]"],
+[class*="text-[10.5px]"],
+[class*="text-[11px]"],
+[class*="text-[12px]"],
+[class*="text-[12.5px]"],
+[class*="text-[13px]"],
+[class*="text-[14px]"],
+[class*="text-[0.75rem]"],
+[class*="text-[0.8125rem]"] {
+  font-size: var(--font-size-body) !important;
+}
+[class*="text-[15px]"],
+[class*="text-[16px]"],
+[class*="text-[0.9375rem]"] {
+  font-size: var(--font-size-subheading) !important;
+}
+[class*="text-[19px]"] {
+  font-size: var(--font-size-heading) !important;
+}
+
+h1,
+h2 {
+  font-size: var(--font-size-heading);
+}
+h3,
+h4 {
+  font-size: var(--font-size-subheading);
+}
+
+/* Allow fixed-height buttons/inputs to expand vertically around larger typography without clipping */
+html[data-text-scaled="1"] button,
+html[data-text-scaled="1"] a[class*="h-"],
+html[data-text-scaled="1"] input[class*="h-"],
+html[data-text-scaled="1"] select[class*="h-"] {
+  min-height: 2.25rem;
+  height: auto;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono,
+.font-digits {
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Surface theme modes: white (light), gray (soft dark charcoal), black (deep OLED black) */
+html[data-theme-mode="gray"] {
+  --color-slate-950: #242830;
+  --color-slate-900: #2f3540;
+  --color-slate-800: #404856;
+  --color-slate-700: #556072;
+  --color-slate-600: #707c90;
+  --color-slate-500: #94a0b4;
+  --color-slate-400: #b2bdd0;
+}
+
+html[data-theme-mode="black"] {
+  --color-slate-950: #000000;
+  --color-slate-900: #0a0b0e;
+  --color-slate-800: #171920;
+  --color-slate-700: #272b36;
+}
+
+/* Custom theme surface mapping when custom theme uses card token */
+html[data-theme-mode="custom"]:not(.dark) .bg-white {
+  background-color: var(--color-white, #ffffff);
+}
+
+/* Accent color palettes (override Tailwind blue-* tokens across the entire UI) */
+html[data-accent="emerald"] {
+  --color-blue-50: #ecfdf5;
+  --color-blue-100: #d1fae5;
+  --color-blue-200: #a7f3d0;
+  --color-blue-300: #6ee7b7;
+  --color-blue-400: #34d399;
+  --color-blue-500: #10b981;
+  --color-blue-600: #059669;
+  --color-blue-700: #047857;
+  --color-blue-800: #065f46;
+  --color-blue-900: #064e3b;
+  --color-blue-950: #022c22;
+}
+
+html[data-accent="violet"] {
+  --color-blue-50: #f5f3ff;
+  --color-blue-100: #ede9fe;
+  --color-blue-200: #ddd6fe;
+  --color-blue-300: #c4b5fd;
+  --color-blue-400: #a78bfa;
+  --color-blue-500: #8b5cf6;
+  --color-blue-600: #7c3aed;
+  --color-blue-700: #6d28d9;
+  --color-blue-800: #5b21b6;
+  --color-blue-900: #4c1d95;
+  --color-blue-950: #2e1065;
+}
+
+html[data-accent="amber"] {
+  --color-blue-50: #fffbeb;
+  --color-blue-100: #fef3c7;
+  --color-blue-200: #fde68a;
+  --color-blue-300: #fcd34d;
+  --color-blue-400: #fbbf24;
+  --color-blue-500: #f59e0b;
+  --color-blue-600: #d97706;
+  --color-blue-700: #b45309;
+  --color-blue-800: #92400e;
+  --color-blue-900: #78350f;
+  --color-blue-950: #451a03;
+}
+
+html[data-accent="rose"] {
+  --color-blue-50: #fff1f2;
+  --color-blue-100: #ffe4e6;
+  --color-blue-200: #fecdd3;
+  --color-blue-300: #fda4af;
+  --color-blue-400: #fb7185;
+  --color-blue-500: #f43f5e;
+  --color-blue-600: #e11d48;
+  --color-blue-700: #be123c;
+  --color-blue-800: #9f1239;
+  --color-blue-900: #881337;
+  --color-blue-950: #4c0519;
+}
+
+html[data-accent="teal"] {
+  --color-blue-50: #f0fdfa;
+  --color-blue-100: #ccfbf1;
+  --color-blue-200: #99f6e4;
+  --color-blue-300: #5eead4;
+  --color-blue-400: #2dd4bf;
+  --color-blue-500: #14b8a6;
+  --color-blue-600: #0d9488;
+  --color-blue-700: #0f766e;
+  --color-blue-800: #115e59;
+  --color-blue-900: #134e4a;
+  --color-blue-950: #042f2e;
+}
+
+html[data-accent="slate"] {
+  --color-blue-50: #f8fafc;
+  --color-blue-100: #f1f5f9;
+  --color-blue-200: #e2e8f0;
+  --color-blue-300: #cbd5e1;
+  --color-blue-400: #94a3b8;
+  --color-blue-500: #64748b;
+  --color-blue-600: #475569;
+  --color-blue-700: #334155;
+  --color-blue-800: #1e293b;
+  --color-blue-900: #0f172a;
+  --color-blue-950: #020617;
+}
+
+/* Visual editor per-block / per-element color overrides */
+[data-ve-own-bg-color="1"] {
+  background-color: var(--ve-bg-color) !important;
+}
+
+[data-ve-own-bg-color="1"] :where(div, section, article, header, footer):not(button):not(button *):not(a):not(a *):not(input):not(select):not([data-number-box="true"]):not([data-ve-own-bg-color="1"]):is(.bg-white, .bg-slate-50, .bg-slate-900, .bg-slate-950, [class*="dark:bg-slate-9"]) {
+  background-color: var(--ve-bg-color) !important;
+}
+
+[data-ve-own-text-color="1"] {
+  color: var(--ve-text-color) !important;
+}
+
+[data-ve-own-text-color="1"] :where(h1, h2, h3, h4, p, span, label, strong, li, td, th, div):not(button):not(button *):not(a):not(a *):not([data-number-box="true"]):not([data-number-box="true"] *):not([data-ve-own-text-color="1"]) {
+  color: var(--ve-text-color) !important;
+}
+
+button[data-ve-own-text-color="1"] :where(span, strong, div, p, svg):not([data-number-box="true"]):not([data-ve-own-text-color="1"]),
+a[data-ve-own-text-color="1"] :where(span, strong, div, p, svg):not([data-number-box="true"]):not([data-ve-own-text-color="1"]) {
+  color: var(--ve-text-color) !important;
+}
+
+/* Global animation keyframes */
+@keyframes dz-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dz-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dz-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dz-modal-in-high {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dz-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dz-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dz-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dz-slide-in-high {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dz-drawer-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes dz-number-pop {
+  0% {
+    transform: scale(0.9);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* LEVEL: NONE — completely disable all animations and transitions */
+html[data-animations="off"],
+html[data-animations="off"] *,
+html[data-animations="off"] *::before,
+html[data-animations="off"] *::after,
+html[data-animation-level="none"],
+html[data-animation-level="none"] *,
+html[data-animation-level="none"] *::before,
+html[data-animation-level="none"] *::after,
+html[data-edit-mode="1"] *:not([data-ve-ui="true"]):not([data-ve-ui="true"] *),
+html[data-edit-mode="1"] *:not([data-ve-ui="true"]):not([data-ve-ui="true"] *)::before,
+html[data-edit-mode="1"] *:not([data-ve-ui="true"]):not([data-ve-ui="true"] *)::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Smooth scrolling when animations are active */
+html[data-animation-level="medium"],
+html[data-animation-level="high"] {
+  scroll-behavior: smooth;
+}
+
+/* Subtle theme/surface color transitions across the entire shell */
+html[data-animation-level="medium"] body,
+html[data-animation-level="medium"] header,
+html[data-animation-level="medium"] aside,
+html[data-animation-level="medium"] main,
+html[data-animation-level="medium"] section,
+html[data-animation-level="high"] body,
+html[data-animation-level="high"] header,
+html[data-animation-level="high"] aside,
+html[data-animation-level="high"] main,
+html[data-animation-level="high"] section {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: calc(200ms * var(--anim-duration-scale, 1));
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* LEVEL: MEDIUM — crisp, responsive, balanced motion on every element */
+html[data-animation-level="medium"] button:not(:disabled),
+html[data-animation-level="medium"] a[href] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: calc(180ms * var(--anim-duration-scale, 1));
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-animation-level="medium"] button:not(:disabled):hover,
+html[data-animation-level="medium"] a[href]:hover {
+  transform: translateY(-0.5px);
+}
+
+html[data-animation-level="medium"] [role="menu"] button:not(:disabled):hover {
+  transform: none;
+}
+
+html[data-animation-level="medium"] button:not(:disabled):active,
+html[data-animation-level="medium"] a[href]:active {
+  transform: translateY(0.5px) scale(0.97);
+  transition-duration: calc(100ms * var(--anim-duration-scale, 1));
+}
+
+html[data-animation-level="medium"] button:not(:disabled) > svg {
+  transition: transform calc(180ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-animation-level="medium"] button:not(:disabled):hover > svg {
+  transform: scale(1.06);
+}
+
+html[data-animation-level="medium"] input:not([type="range"]),
+html[data-animation-level="medium"] select,
+html[data-animation-level="medium"] textarea {
+  transition: border-color calc(180ms * var(--anim-duration-scale, 1)) ease, box-shadow calc(200ms * var(--anim-duration-scale, 1)) ease, background-color calc(180ms * var(--anim-duration-scale, 1)) ease, transform calc(180ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-animation-level="medium"] input[type="checkbox"][role="switch"] + span {
+  transition: background-color calc(220ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow calc(200ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="medium"] input[type="checkbox"][role="switch"] + span + span {
+  transition: transform calc(240ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow calc(200ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="medium"] input[type="checkbox"] {
+  transition: transform calc(180ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+}
+html[data-animation-level="medium"] input[type="checkbox"]:checked {
+  transform: scale(1.05);
+}
+html[data-animation-level="medium"] input[type="checkbox"]:active {
+  transform: scale(0.9);
+}
+
+html[data-animation-level="medium"] input[type="range"]::-webkit-slider-thumb {
+  transition: transform calc(180ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow calc(180ms * var(--anim-duration-scale, 1)) ease;
+}
+html[data-animation-level="medium"] input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.14);
+}
+html[data-animation-level="medium"] input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.24);
+}
+html[data-animation-level="medium"] input[type="range"]::-moz-range-thumb {
+  transition: transform calc(180ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow calc(180ms * var(--anim-duration-scale, 1)) ease;
+}
+html[data-animation-level="medium"] input[type="range"]:hover::-moz-range-thumb {
+  transform: scale(1.14);
+}
+
+html[data-animation-level="medium"] [data-number-box="true"] {
+  transition: transform calc(200ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1), background-color calc(180ms * var(--anim-duration-scale, 1)) ease, color calc(180ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="medium"] table tbody tr {
+  transition: background-color calc(160ms * var(--anim-duration-scale, 1)) ease, transform calc(180ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1);
+  animation: dz-row-in calc(220ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-animation-level="medium"] table tbody tr:nth-child(2) { animation-delay: calc(25ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="medium"] table tbody tr:nth-child(3) { animation-delay: calc(50ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="medium"] table tbody tr:nth-child(4) { animation-delay: calc(75ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="medium"] table tbody tr:nth-child(5) { animation-delay: calc(100ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="medium"] table tbody tr:nth-child(n+6) { animation-delay: calc(120ms * var(--anim-duration-scale, 1)); }
+
+html[data-animation-level="medium"] .dz-popover-in:not([data-motion="true"]),
+html[data-animation-level="medium"] [role="menu"]:not([data-motion="true"]) {
+  animation: dz-popover-in calc(200ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Fullscreen modal backdrops fade smoothly; inner modal card pops smoothly */
+html[data-animation-level="medium"] [role="dialog"].fixed.inset-0:not([data-motion="true"]),
+html[data-animation-level="medium"] [role="alertdialog"].fixed.inset-0:not([data-motion="true"]),
+html[data-animation-level="medium"] .dz-backdrop-in:not([data-motion="true"]) {
+  animation: dz-backdrop-in calc(190ms * var(--anim-duration-scale, 1)) ease-out both;
+}
+
+html[data-animation-level="medium"] [role="dialog"].fixed.inset-0:not([data-motion="true"]) > div:not([data-motion="true"]),
+html[data-animation-level="medium"] [role="alertdialog"].fixed.inset-0:not([data-motion="true"]) > div:not([data-motion="true"]),
+html[data-animation-level="medium"] [role="dialog"]:not(.fixed.inset-0):not([data-motion="true"]),
+html[data-animation-level="medium"] [role="alertdialog"]:not(.fixed.inset-0):not([data-motion="true"]),
+html[data-animation-level="medium"] .dz-modal-in:not([data-motion="true"]) {
+  animation: dz-modal-in calc(240ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-animation-level="medium"] .dz-fade-in:not([data-motion="true"]) {
+  animation: dz-fade-in calc(200ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-animation-level="medium"] .dz-view-enter:not([data-motion="true"]),
+html[data-animation-level="medium"] main > div:not([data-motion="true"]),
+html[data-animation-level="medium"] main > section:not([data-motion="true"]) {
+  animation: dz-view-enter calc(220ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-animation-level="medium"] main section {
+  transition: transform calc(200ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1), box-shadow calc(200ms * var(--anim-duration-scale, 1)) ease, border-color calc(180ms * var(--anim-duration-scale, 1)) ease, background-color calc(200ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="medium"] main section:hover {
+  box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.12);
+}
+
+html[data-animation-level="medium"].dark main section:hover {
+  box-shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.45);
+}
+
+html[data-animation-level="medium"] details > summary {
+  transition: background-color calc(180ms * var(--anim-duration-scale, 1)) ease, color calc(180ms * var(--anim-duration-scale, 1)) ease;
+}
+
+/* LEVEL: HIGH — expressive springy physics across buttons, sliders, toggles, cards, rows, and overlays */
+html[data-animation-level="high"] button:not(:disabled),
+html[data-animation-level="high"] a[href] {
+  transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+  transition-duration: calc(280ms * var(--anim-duration-scale, 1));
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-animation-level="high"] button:not(:disabled):hover,
+html[data-animation-level="high"] a[href]:hover {
+  transform: translateY(-1px);
+}
+
+/* Keep menu popover rows crisp and flicker-free without scale fighting overflow-hidden */
+html[data-animation-level="high"] [role="menu"] button:not(:disabled):hover {
+  transform: translateX(2px);
+}
+
+html[data-animation-level="high"] button:not(:disabled):active,
+html[data-animation-level="high"] a[href]:active {
+  transform: translateY(0.5px) scale(0.94);
+  transition-duration: calc(110ms * var(--anim-duration-scale, 1));
+}
+
+html[data-animation-level="high"] input:not([type="range"]),
+html[data-animation-level="high"] select,
+html[data-animation-level="high"] textarea {
+  transition: border-color calc(220ms * var(--anim-duration-scale, 1)) ease, box-shadow calc(260ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1), transform calc(220ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1), background-color calc(200ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="high"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+html[data-animation-level="high"] select:focus,
+html[data-animation-level="high"] textarea:focus {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px -6px color-mix(in srgb, var(--color-blue-600) 45%, transparent);
+}
+
+html[data-animation-level="high"] input[type="checkbox"][role="switch"] + span {
+  transition: background-color calc(280ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow calc(260ms * var(--anim-duration-scale, 1)) ease, transform calc(220ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+html[data-animation-level="high"] input[type="checkbox"][role="switch"] + span + span {
+  transition: transform calc(340ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.65, 0.54, 1), box-shadow calc(260ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="high"] label:hover > span > input[type="checkbox"][role="switch"] + span + span {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-blue-500) 24%, transparent);
+}
+
+html[data-animation-level="high"] input[type="checkbox"] {
+  transition: transform calc(240ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.65, 0.54, 1);
+}
+html[data-animation-level="high"] input[type="checkbox"]:checked {
+  transform: scale(1.1);
+}
+html[data-animation-level="high"] input[type="checkbox"]:active {
+  transform: scale(0.84);
+}
+
+html[data-animation-level="high"] input[type="range"]::-webkit-slider-thumb {
+  transition: transform calc(260ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.65, 0.54, 1), box-shadow calc(220ms * var(--anim-duration-scale, 1)) ease;
+}
+html[data-animation-level="high"] input[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-blue-500) 25%, transparent);
+}
+html[data-animation-level="high"] input[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.38);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-blue-500) 35%, transparent);
+}
+html[data-animation-level="high"] input[type="range"]::-moz-range-thumb {
+  transition: transform calc(260ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.65, 0.54, 1), box-shadow calc(220ms * var(--anim-duration-scale, 1)) ease;
+}
+html[data-animation-level="high"] input[type="range"]:hover::-moz-range-thumb {
+  transform: scale(1.25);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-blue-500) 25%, transparent);
+}
+
+html[data-animation-level="high"] [data-number-box="true"] {
+  transition: transform calc(260ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.65, 0.54, 1), background-color calc(220ms * var(--anim-duration-scale, 1)) ease, color calc(220ms * var(--anim-duration-scale, 1)) ease;
+  animation: dz-number-pop calc(320ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.65, 0.54, 1) both;
+}
+
+html[data-animation-level="high"] table tbody tr {
+  transition: background-color calc(200ms * var(--anim-duration-scale, 1)) ease, transform calc(240ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.45, 0.64, 1), box-shadow calc(220ms * var(--anim-duration-scale, 1)) ease;
+  animation: dz-slide-in-high calc(280ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-animation-level="high"] table tbody tr:hover {
+  transform: translateX(2px);
+}
+
+html[data-animation-level="high"] table tbody tr:nth-child(2) { animation-delay: calc(35ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="high"] table tbody tr:nth-child(3) { animation-delay: calc(70ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="high"] table tbody tr:nth-child(4) { animation-delay: calc(105ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="high"] table tbody tr:nth-child(5) { animation-delay: calc(140ms * var(--anim-duration-scale, 1)); }
+html[data-animation-level="high"] table tbody tr:nth-child(n+6) { animation-delay: calc(170ms * var(--anim-duration-scale, 1)); }
+
+html[data-animation-level="high"] .dz-popover-in:not([data-motion="true"]),
+html[data-animation-level="high"] [role="menu"]:not([data-motion="true"]) {
+  animation: dz-slide-in-high calc(300ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.48, 0.64, 1) both;
+}
+
+html[data-animation-level="high"] [role="dialog"].fixed.inset-0:not([data-motion="true"]),
+html[data-animation-level="high"] [role="alertdialog"].fixed.inset-0:not([data-motion="true"]),
+html[data-animation-level="high"] .dz-backdrop-in:not([data-motion="true"]) {
+  animation: dz-backdrop-in calc(240ms * var(--anim-duration-scale, 1)) ease-out both;
+}
+
+html[data-animation-level="high"] [role="dialog"].fixed.inset-0:not([data-motion="true"]) > div:not([data-motion="true"]),
+html[data-animation-level="high"] [role="alertdialog"].fixed.inset-0:not([data-motion="true"]) > div:not([data-motion="true"]),
+html[data-animation-level="high"] [role="dialog"]:not(.fixed.inset-0):not([data-motion="true"]),
+html[data-animation-level="high"] [role="alertdialog"]:not(.fixed.inset-0):not([data-motion="true"]),
+html[data-animation-level="high"] .dz-modal-in:not([data-motion="true"]) {
+  animation: dz-modal-in-high calc(340ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.42, 0.64, 1) both;
+}
+
+html[data-animation-level="high"] .dz-fade-in:not([data-motion="true"]) {
+  animation: dz-fade-in calc(280ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}
+
+html[data-animation-level="high"] .dz-view-enter:not([data-motion="true"]),
+html[data-animation-level="high"] main > div:not([data-motion="true"]),
+html[data-animation-level="high"] main > section:not([data-motion="true"]) {
+  animation: dz-slide-in-high calc(300ms * var(--anim-duration-scale, 1)) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+html[data-animation-level="high"] main section {
+  transition: transform calc(260ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.4, 0.64, 1), box-shadow calc(260ms * var(--anim-duration-scale, 1)) ease, border-color calc(220ms * var(--anim-duration-scale, 1)) ease, background-color calc(220ms * var(--anim-duration-scale, 1)) ease;
+}
+
+html[data-animation-level="high"] main section:hover {
+  box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.16);
+}
+html[data-animation-level="high"].dark main section:hover {
+  box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.56);
+}
+
+html[data-animation-level="high"] svg {
+  transition: transform calc(260ms * var(--anim-duration-scale, 1)) cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+html[data-animation-level="high"] button:not(:disabled):hover > svg {
+  transform: scale(1.12);
+}
+
+/* SCROLL REVEAL: smooth bidirectional entrance from below and soft exit at top */
+html[data-animation-level="medium"] [data-scroll-reveal="true"],
+html[data-animation-level="high"] [data-scroll-reveal="true"] {
+  transition-property: transform, opacity, box-shadow, border-color, background-color;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1), ease-out, ease, ease, ease;
+}
+
+html[data-animation-level="medium"] [data-scroll-reveal="true"] {
+  transition-duration:
+    calc(420ms * var(--anim-duration-scale, 1)),
+    calc(380ms * var(--anim-duration-scale, 1)),
+    calc(200ms * var(--anim-duration-scale, 1)),
+    calc(180ms * var(--anim-duration-scale, 1)),
+    calc(200ms * var(--anim-duration-scale, 1));
+  transition-delay: var(--scroll-reveal-delay, 0ms), var(--scroll-reveal-delay, 0ms), 0ms, 0ms, 0ms;
+}
+
+html[data-animation-level="high"] [data-scroll-reveal="true"] {
+  transition-duration:
+    calc(560ms * var(--anim-duration-scale, 1)),
+    calc(460ms * var(--anim-duration-scale, 1)),
+    calc(260ms * var(--anim-duration-scale, 1)),
+    calc(220ms * var(--anim-duration-scale, 1)),
+    calc(220ms * var(--anim-duration-scale, 1));
+  transition-delay: var(--scroll-reveal-delay, 0ms), var(--scroll-reveal-delay, 0ms), 0ms, 0ms, 0ms;
+}
+
+html[data-animation-level="medium"] [data-scroll-reveal="true"][data-scroll-state="in"],
+html[data-animation-level="high"] [data-scroll-reveal="true"][data-scroll-state="in"] {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-animation-level="medium"] [data-scroll-reveal="true"][data-scroll-state="below"] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+html[data-animation-level="medium"] [data-scroll-reveal="true"][data-scroll-state="above"] {
+  opacity: 0.12;
+  transform: translate3d(0, -16px, 0) scale(0.99);
+  transition-delay: 0ms;
+}
+
+html[data-animation-level="high"] [data-scroll-reveal="true"][data-scroll-state="below"] {
+  opacity: 0;
+  transform: translate3d(0, 38px, 0) scale(0.968);
+}
+
+html[data-animation-level="high"] [data-scroll-reveal="true"][data-scroll-state="above"] {
+  opacity: 0.06;
+  transform: translate3d(0, -28px, 0) scale(0.975);
+  transition-delay: 0ms;
+}
+
+/* Keep revealed blocks at transform: none on hover so text and hairline borders remain crisp */
+html[data-animation-level="high"] main section[data-scroll-reveal="true"][data-scroll-state="in"]:hover {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-reveal="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

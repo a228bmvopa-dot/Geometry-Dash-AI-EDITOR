@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" class="bg-slate-50 dark:bg-slate-950">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Дневник ДЗ — Трекер заданий и дедлайнов</title>
+    <meta name="description" content="Динамический трекер домашних заданий, практических работ и дедлайнов по предметам." />
+    <meta name="theme-color" content="#0f172a" />
+    <script>
+      (function () {
+        try {
+          var mode =
+            localStorage.getItem('dnevnik_dz_theme_mode_v1') ||
+            localStorage.getItem('dnevnik_dz_theme_mode_v2') ||
+            '';
+          if (!mode) {
+            var legacy = localStorage.getItem('dnevnik_dz_theme_v1');
+            mode = legacy === 'dark' ? 'black' : legacy === 'light' ? 'white' : 'auto';
+          }
+          var prefersDark =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var resolved = mode === 'auto' ? (prefersDark ? 'black' : 'white') : mode;
+          var isDark = resolved === 'black' || resolved === 'gray';
+          if (mode === 'custom') {
+            try {
+              var ct = JSON.parse(localStorage.getItem('dnevnik_dz_custom_theme_v1') || '{}');
+              if (ct && typeof ct.bg === 'string' && ct.bg.charAt(0) === '#') {
+                var hex = ct.bg.slice(1);
+                if (hex.length === 3) hex = hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2];
+                var r = parseInt(hex.slice(0, 2), 16),
+                  g = parseInt(hex.slice(2, 4), 16),
+                  b = parseInt(hex.slice(4, 6), 16);
+                isDark = 0.299 * r + 0.587 * g + 0.114 * b < 128;
+              }
+            } catch (e) {}
+          }
+          var root = document.documentElement;
+          root.classList.toggle('dark', isDark);
+          root.setAttribute('data-theme-mode', resolved);
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute(
+              'content',
+              resolved === 'black' ? '#000000' : resolved === 'gray' ? '#242830' : '#f8fafc'
+            );
+          }
+          var accent = localStorage.getItem('dnevnik_dz_accent_v1');
+          if (accent) root.setAttribute('data-accent', accent);
+          var scale = Number(localStorage.getItem('dnevnik_dz_ui_scale_v1'));
+          if (scale >= 80 && scale <= 140) {
+            root.style.setProperty('--text-scale', String(scale / 100));
+            root.setAttribute('data-text-scaled', scale !== 100 ? '1' : '0');
+          }
+          var fontId = localStorage.getItem('dnevnik_dz_font_family_v1');
+          if (fontId) {
+            root.setAttribute('data-font-family', fontId);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Дневник ДЗ" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <meta property="og:title" content="Дневник ДЗ — Трекер заданий и дедлайнов" />
+    <meta property="og:description" content="Динамический трекер домашних заданий, практических работ и дедлайнов по предметам." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

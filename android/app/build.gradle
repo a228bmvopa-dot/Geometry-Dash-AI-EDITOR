@@ -1,0 +1,51 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'ru.tm425.dnevnikdz'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "ru.tm425.dnevnikdz"
+        minSdk 24
+        targetSdk 34
+        versionCode 11
+        versionName "2.1.0"
+    }
+
+    signingConfigs {
+        release {
+            def ksFile = file("release-keystore.jks")
+            if (ksFile.exists()) {
+                storeFile ksFile
+                storePassword "dnevnikdz_store"
+                keyAlias "dnevnikdz"
+                keyPassword "dnevnikdz_store"
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            if (file("release-keystore.jks").exists()) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            applicationIdSuffix ".debug"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}

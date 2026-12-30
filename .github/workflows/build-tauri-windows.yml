@@ -1,0 +1,72 @@
+name: Build Tauri v2 Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'src-tauri/**'
+      - 'index.html'
+      - 'package.json'
+      - 'vite.config.ts'
+      - '.github/workflows/build-tauri-windows.yml'
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Setup Rust stable
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo dependencies
+        uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        shell: bash
+        run: bun install --frozen-lockfile || bun install
+
+      - name: Build stripped frontend bundle (dist-tauri)
+        shell: bash
+        run: |
+          bun run build
+          rm -rf dist-tauri
+          cp -r dist dist-tauri
+          rm -rf dist-tauri/assets/aistudio dist-tauri/downloads
+          find dist-tauri -type f \( -name '*.apk' -o -name '*.exe' \) -delete
+
+      - name: Verify desktop icons
+        shell: bash
+        run: |
+          mkdir -p src-tauri/icons
+          if [ ! -f src-tauri/icons/icon.ico ]; then cp -f electron/icon.ico src-tauri/icons/icon.ico; fi
+          if [ ! -f src-tauri/icons/icon.png ]; then cp -f electron/icon.png src-tauri/icons/icon.png; fi
+          ls -lh src-tauri/icons/
+
+      - name: Run Rust unit tests & type-check
+        run: |
+          cargo test --manifest-path src-tauri/Cargo.toml --lib
+          cargo check --manifest-path src-tauri/Cargo.toml --release
+
+      - name: Build Tauri v2 NSIS installer (.exe)
+        run: npx --yes @tauri-apps/cli@2 build --bundles nsis
+
+      - name: Upload Windows EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DnevnikDZ-Tauri-Windows-EXE
+          if-no-files-found: error
+          path: src-tauri/target/release/bundle/nsis/*.exe

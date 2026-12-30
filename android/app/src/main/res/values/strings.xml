@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Дневник ДЗ</string>
+    <string name="widget_lesson_label">Какой сейчас урок (Дневник ДЗ)</string>
+    <string name="widget_tasks_label">Что нужно сделать (Дневник ДЗ)</string>
+</resources>

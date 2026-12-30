@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_lesson_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg_light"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="top"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_lesson_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start|top"
+            android:maxLines="2"
+            android:paddingEnd="8dp"
+            android:singleLine="false"
+            android:text="Идёт сейчас"
+            android:textColor="#1D4ED8"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_lesson_meta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="end|top"
+            android:maxLines="1"
+            android:text="ТМ 425"
+            android:textColor="#64748B"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/widget_lesson_headline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="start|top"
+        android:maxLines="3"
+        android:singleLine="false"
+        android:text="Откройте Дневник ДЗ"
+        android:textColor="#0F172A"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_lesson_time_room"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:breakStrategy="simple"
+        android:gravity="start|top"
+        android:lineSpacingExtra="2dp"
+        android:maxLines="4"
+        android:singleLine="false"
+        android:text="Расписание синхронизируется автоматически"
+        android:textColor="#334155"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/widget_lesson_subline"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:breakStrategy="simple"
+        android:gravity="start|top"
+        android:lineSpacingExtra="1dp"
+        android:maxLines="3"
+        android:singleLine="false"
+        android:text="Нажмите, чтобы открыть пары"
+        android:textColor="#64748B"
+        android:textSize="11sp" />
+
+</LinearLayout>

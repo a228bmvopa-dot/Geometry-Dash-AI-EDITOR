@@ -1,0 +1,52 @@
+appId: ru.tm425.dnevnikdz
+productName: Dnevnik DZ
+copyright: Copyright © 2026 Dnevnik DZ
+
+extraMetadata:
+  name: dnevnik-dz
+  productName: Dnevnik DZ
+  version: 2.1.0
+  description: Дневник ДЗ — трекер домашних заданий, практических работ, лекций и расписания
+  author: Dnevnik DZ
+  main: electron/main.cjs
+
+directories:
+  output: release-win
+  buildResources: electron
+
+files:
+  - dist/**/*
+  - '!dist/downloads/**'
+  - '!dist/assets/aistudio/**'
+  - '!dist/**/*.apk'
+  - electron/main.cjs
+  - electron/preload.cjs
+  - electron/icon.ico
+  - electron/icon.png
+  - package.json
+  - '!node_modules/**'
+
+asar: true
+npmRebuild: false
+
+win:
+  icon: electron/icon.ico
+  artifactName: DnevnikDZ-${version}-${arch}.${ext}
+  target:
+    - target: nsis
+      arch:
+        - x64
+
+nsis:
+  artifactName: DnevnikDZ-Setup.exe
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Дневник ДЗ
+  uninstallDisplayName: Дневник ДЗ
+  installerIcon: electron/icon.ico
+  uninstallerIcon: electron/icon.ico
+  installerHeaderIcon: electron/icon.ico
+  language: "1049"
